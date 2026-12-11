@@ -28,4 +28,16 @@ git status
 ##git log will show the version create
 git log
 
+#lets make some changes int he calcy project
+cat calcy.py
+echo "we are adding subtract function" >> calcy.py
+cat calcy.py
+git status
+git diff
+git add calcy.py
+git commit -m "we have added subtract function"
+#once push go to github open calcy file you will see second line
+git push origin main
+
+
   
