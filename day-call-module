@@ -1,0 +1,82 @@
+#on your desktop create a folder call-module
+  ##open visual studio code click on file select folder call-module folder
+  #inside the folder create this file local.tf copy from line 5 till 15
+  #varaibles block start with variable when we call it var.nameofthevaraibles
+locals {
+  prefix = "${var.business_unit}-${var.environment}"
+  tags = {                          #project tag is name
+    environment   = var.environment #expression but expression should be in key value format
+    business_unit = var.business_unit
+    Owner         = "platform-team"
+    MangedBy      = "Terraform Team"
+    Finance       = "Platform Team"
+    Project       = "Terraform Project"
+  }
+}
+
+#create another file variables.tf copy from line 18 till 33
+variable "resource_group_name" { type = string }
+variable "location" { type = string }
+variable "vnet_name" { type = string }
+variable "vnet_address_space" { type = list(string) }
+variable "environment" { type = string }
+variable "business_unit" { type = string }
+variable "ssh_public_key_path" { type = string }
+variable "ssh_source_cidr" { type = string }
+variable "instance" {
+  type = map(object({
+    subnet_name           = string
+    subnet_address_prefix = string
+    zone                  = string
+    vm_size               = string
+  }))
+}
+
+#create another file output.tf copy from line 36 till 37
+  output "resource_group_name" { value = module.resource_group.name }
+output "resource_group_id" { value = module.resource_group.id }
+
+#create a file provider.tf copy from line 40 till 52
+  terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "=5.0.0" #in prod do not forget to put the plugin version to avoid unexpected changes in the future
+    }
+  }
+}
+
+# Configure the Microsoft Azure Provider
+provider "azurerm" {
+  features {}
+}
+#create a file terraform.tfvars change my name to your name copy from line 54 till 65
+  resource_group_name = "rg-kyn-gopal"
+location            = "East US"
+vnet_name           = "kyn-vnet"
+vnet_address_space  = ["172.31.0.0/16"]
+environment         = "dev"
+business_unit       = "sap"
+ssh_public_key_path = "~/.ssh/terraform-azure.pub"
+ssh_source_cidr     = "203.0.113.10/32" # replace with your public IP/32
+instance = {
+  vm1 = { subnet_name = "web-subnet-1", subnet_address_prefix = "172.31.1.0/24", zone = "1", vm_size = "Standard_D2als_v6" }
+  vm2 = { subnet_name = "web-subnet-2", subnet_address_prefix = "172.31.2.0/24", zone = "2", vm_size = "Standard_D2ls_v6" }
+}
+
+#creat a file main.tf copy from line 68 till 82
+  module "resource_group" {
+  source   = "github.com/gopal1409/kyn26dec-terraform-module/modules/resource-group"
+  name     = "${local.prefix}-${var.resource_group_name}"
+  location = var.location
+  tags     = local.tags
+}
+
+module "networking" {
+  source = "github.com/gopal1409/kyn26dec-terraform-module/modules/networking"
+  resource_group_name = module.resource_group.name
+  location = module.resource_group.location
+  vnet_name = "${local.prefix}-${var.vnet_name}"
+  address_space = var.vnet_address_space
+  tags = local.tags
+}
