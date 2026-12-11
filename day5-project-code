@@ -1,0 +1,15 @@
+###inside the vs code terminal in root directoryu create a file .gitignore copy from line 2 till 4
+  .terraform
+  terraform.tfstate
+  terraform.tfstate.backup
+
+  ####after this in the terminal 
+  git init
+  git add .
+  git commit -m "terraform project"
+
+  ##then go to github click on the + icon new repository give a name terraform-project
+  ##then click on create
+  ##once created click on ssh 
+  ##copy all the push command and paste it in the terminal this will push your code to github
+  ##refreh the github page you will see all your code uploaded in github
