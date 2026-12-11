@@ -1,0 +1,31 @@
+#lets play with git
+  #lets create a directory and create some file in the directory
+mkdir project-y
+cd project-y
+touch calcy.py
+touch secret
+touch auth
+touch DS_Store
+ls
+  git config --global user.name "gopal"
+  git config --global user.email "gopal1409@gmail.com"
+  #git status for the first time will show this is not an git repo 
+git status
+  #git init will intialzied your current directory 
+git init
+ls -la
+  #when you do git init it will create a .git folder which contains your versioing db
+ls -la .git
+  #now it will show that git has start tracking your files and folder inside the current directory
+git status
+echo "we are starting with calcy project" > calcy.py
+  #add will move your file to staging area
+git add calcy.py
+git status
+  #commit will commited your code and create a version out of it
+git commit -m "started with calcy project"
+git status
+##git log will show the version create
+git log
+
+  
