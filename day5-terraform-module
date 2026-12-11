@@ -1,0 +1,36 @@
+#on your desktop create a directory structure like this
+  terraform-project-modules/
+│
+├── modules/
+│   ├── resource-group/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── networking/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── nsg/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── compute/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   └── load-balancer/
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+###create the directory structure like this
+  ###close the visual studio code open a new visual studio code click on file open folder select desktop select the folder terraform-project-modules inside every folder create main.tf varaibles.tf outputs.tf
+  #then open the terminal is visual studio code and run this command
+  git init
+  git add .
+  git commmit -m "terraform module"
+  ###then go to github.com click on the + icon create a new repo give the name as kyn26dec-terraform-module once the repo created click on ssh then copy the push command which will push your code to the github., 
+##then share me the github link
